@@ -42,7 +42,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "工作易",
-      "artifactName": "${productName}-${version}-安装包.${ext}"
+      "artifactName": "workeasy-${version}-setup.${ext}"
     }
   }
 }

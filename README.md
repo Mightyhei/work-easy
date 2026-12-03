@@ -33,7 +33,7 @@
 
 ## 下载
 
-安装包发布在 [Releases](https://github.com/Mightyhei/work-easy/releases) 页面，下载对应版本的 `安装包.exe` 运行即可。
+安装包发布在 [Releases](https://github.com/Mightyhei/work-easy/releases) 页面，下载对应版本的 `workeasy-<版本>-setup.exe` 运行即可。
 
 - 最新版本：**v1.4.0**
 - 系统要求：Windows 10 / 11（x64）
