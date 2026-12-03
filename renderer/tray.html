@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="apple" data-appearance="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>工作易 · 今日待办</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="tray.css" />
+</head>
+<body class="tray-body">
+  <div id="trayPanel">
+    <header class="tray-head">
+      <svg class="tray-logo" viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="24" fill="#0071e3"/><path d="M27 50 L43 66 L71 32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74" r="5" fill="#fff"/></svg>
+      <div class="tray-head-text">
+        <b>今日待办</b>
+        <small id="trayDate"></small>
+      </div>
+      <span id="trayCount" class="tray-count"></span>
+    </header>
+    <div id="trayList" class="tray-list"></div>
+    <footer id="trayFooter" class="tray-footer">
+      <button class="tray-foot-btn" data-open="" title="显示主界面">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+        <span>主界面</span>
+      </button>
+      <button class="tray-foot-btn" data-open="log" title="工作日志">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        <span>工作日志</span>
+      </button>
+      <button class="tray-foot-btn" data-open="search" title="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.4 16.4 4.1 4.1"/></svg>
+        <span>搜索</span>
+      </button>
+      <button class="tray-foot-btn" data-open="settings" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.09A1.7 1.7 0 0 0 8.55 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3v-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.86-2.86.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3h4v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.5 1H21v4h-.09A1.7 1.7 0 0 0 19.4 15z"/></svg>
+        <span>设置</span>
+      </button>
+      <button id="trayQuit" class="tray-foot-btn tray-quit" title="退出程序">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+        <span>退出</span>
+      </button>
+    </footer>
+    <div id="trayConfirm" class="tray-confirm hidden">
+      <div class="tray-confirm-box">
+        <p id="trayConfirmText"></p>
+        <div class="tray-confirm-actions">
+          <button id="trayConfirmNo" class="btn ghost">取消</button>
+          <button id="trayConfirmYes" class="btn danger">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="common.js"></script>
+  <script src="tray.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# 依赖与构建产物
+node_modules/
+release/
+build/
+website/
+
+# 推广素材与截图（仅本地）
+推广/
+screenshots/
+看板截图.png
+
+# 本地数据与备份（含公司事务数据）
+backups/
+日常工作事项.xlsx
+*.log
+
+# 本地文档与工具脚本
+开发文档.md
+build_icon.py
+build_seed.py
+启动看板.bat
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/

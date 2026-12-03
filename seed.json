@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "theme": "apple",
+    "appearance": "system",
+    "fontUi": "theme",
+    "fontTitle": "theme",
+    "fontBody": "theme",
+    "fontSize": 14,
+    "autoStart": false,
+    "closeToTray": true,
+    "reminderTime": "09:00"
+  },
+  "categories": {
+    "未分类": {
+      "emoji": "🗂️",
+      "color": "#8b93b8"
+    }
+  },
+  "tasks": []
+}

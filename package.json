@@ -1,0 +1,48 @@
+{
+  "name": "work-board",
+  "productName": "工作易",
+  "version": "1.4.0",
+  "description": "工作易 Work Easy：三山公司日常事务看板，到期提醒、目录直达、工作日志",
+  "author": "三山公司",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.sanshan.workboard",
+    "productName": "工作易",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "mcp-server.js",
+      "seed.json",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "asarUnpack": [
+      "mcp-server.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "工作易",
+      "artifactName": "${productName}-${version}-安装包.${ext}"
+    }
+  }
+}

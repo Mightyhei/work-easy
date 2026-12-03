@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="apple" data-appearance="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>工作易 Work Easy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="24" fill="#0071e3"/><path d="M27 50 L43 66 L71 32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74" r="5" fill="#fff"/></svg>
+      <span>工作易</span>
+    </div>
+    <div id="filters"></div>
+    <div class="top-actions">
+      <button id="addTaskBtn" class="btn"><span class="btn-symbol" aria-hidden="true">＋</span><span>新增事项</span></button>
+      <button id="logBtn" class="btn icon-btn" title="工作日志" aria-label="工作日志">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+      </button>
+      <button id="settingsBtn" class="btn icon-btn" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.09A1.7 1.7 0 0 0 8.55 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3v-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.86-2.86.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3h4v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.5 1H21v4h-.09A1.7 1.7 0 0 0 19.4 15z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <aside id="sidebar">
+      <button id="searchBtn" class="side-btn" title="搜索事项名称和内容" aria-label="搜索">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.4 16.4 4.1 4.1"></path></svg>
+      </button>
+      <div class="side-sep"></div>
+      <button class="side-btn color-btn" data-urgency="today" title="当天/已过期（红）"><span class="swatch sw-red"></span></button>
+      <button class="side-btn color-btn" data-urgency="week" title="一周以内（黄）"><span class="swatch sw-yellow"></span></button>
+      <button class="side-btn color-btn" data-urgency="far" title="大于一周（绿）"><span class="swatch sw-green"></span></button>
+      <button class="side-btn color-btn" data-urgency="done" title="已完成/已取消（灰）"><span class="swatch sw-gray"></span></button>
+    </aside>
+    <main id="board"></main>
+  </div>
+
+  <div id="searchWrap" class="hidden">
+    <input type="text" id="searchInput" placeholder="搜索名称/内容" />
+    <button id="searchClear" title="清除搜索">✕</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- 首次启动：逐项确认日期 -->
+  <div id="wizard" class="overlay hidden">
+    <div class="dialog wizard-dialog">
+      <div class="wizard-progress" id="wizProgress"></div>
+      <h2 id="wizTitle"></h2>
+      <div class="wiz-meta" id="wizMeta"></div>
+      <div class="wiz-body">
+        <p>建议到期日：<b id="wizSuggest"></b> <span id="wizRule" class="muted"></span></p>
+        <label class="wiz-date-label">确认或修改日期：<input type="date" id="wizDate" /></label>
+      </div>
+      <div class="dialog-actions">
+        <button id="wizSkip" class="btn ghost">跳过（用建议日期）</button>
+        <button id="wizNext" class="btn primary">确认，下一个 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推迟事项 -->
+  <div id="postponeModal" class="overlay hidden">
+    <div class="dialog">
+      <h2>推迟事项</h2>
+      <p id="postponeInfo" class="muted"></p>
+      <div class="quick-row">
+        <button class="btn quick-chip" data-days="1">明天</button>
+        <button class="btn quick-chip" data-days="3">3 天后</button>
+        <button class="btn quick-chip" data-days="7">一周后</button>
+        <button class="btn quick-chip" data-days="30">一个月后</button>
+      </div>
+      <label class="wiz-date-label">推迟到<input type="date" id="postponeDate" /></label>
+      <div class="dialog-actions">
+        <button class="btn ghost" data-close="postponeModal">取消</button>
+        <button id="postponeSave" class="btn primary">确定推迟</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑事项（同一套表单） -->
+  <div id="editModal" class="overlay hidden">
+    <div class="dialog wide">
+      <h2 id="editHeading">编辑事项</h2>
+      <div class="form-grid">
+        <label>事项名称<input type="text" id="editTitle" placeholder="事项名称" /></label>
+        <label>分类<select id="editCategory"></select></label>
+        <label>到期日期<input type="date" id="editDate" /></label>
+        <label>周期
+          <select id="editCycle">
+            <option value="once">单次</option>
+            <option value="daily">每天</option>
+            <option value="weekly">每周</option>
+            <option value="monthly">每月</option>
+            <option value="quarterly">每季度</option>
+            <option value="yearly">每年</option>
+          </select>
+          <small class="cycle-hint">以到期日期为起点循环</small>
+        </label>
+        <div class="full form-block">
+          <span class="field-label">工作目录</span>
+          <div id="editDirList"></div>
+          <button id="editDirAdd" class="btn" type="button">＋ 添加文件夹</button>
+        </div>
+        <div class="full form-block reminder-edit-block">
+          <label class="inline-check"><input type="checkbox" id="editReminderEnabled" /> 设置到期提醒</label>
+          <div class="form-grid reminder-edit-grid">
+            <label>提醒日期
+              <select id="editReminderOffset">
+                <option value="same">当天</option>
+                <option value="1d">前1天</option>
+                <option value="3d">前3天</option>
+                <option value="1w">前1周</option>
+                <option value="1m">前1个月</option>
+              </select>
+            </label>
+            <label>提醒时间<input type="time" id="editReminderClock" /></label>
+          </div>
+          <small id="editReminderPreview" class="reminder-hint"></small>
+          <small id="editReminderHint" class="reminder-hint hidden"></small>
+        </div>
+        <label class="full">事项内容<textarea id="editSteps" rows="4"></textarea></label>
+        <div class="full form-block">
+          <span class="field-label">链接按钮</span>
+          <div id="editLinkList"></div>
+          <button id="editLinkAdd" class="btn" type="button">＋ 添加链接</button>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn ghost" data-close="editModal">取消</button>
+        <button id="editSave" class="btn primary">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 到期提醒 -->
+  <div id="reminderModal" class="overlay hidden">
+    <div class="dialog">
+      <h2>设置到期提醒</h2>
+      <p id="reminderInfo" class="muted"></p>
+      <div class="quick-row">
+        <button class="btn quick-chip" data-reminder="hour">1 小时后</button>
+        <button class="btn quick-chip" data-reminder="tomorrow">明天</button>
+        <button class="btn quick-chip" data-reminder="due">到期日</button>
+      </div>
+      <div class="form-grid">
+        <label>提醒日期<input type="date" id="reminderDate" /></label>
+        <label>提醒时间<input type="time" id="reminderClock" /></label>
+      </div>
+      <p class="settings-hint">到时间后会在屏幕右下角弹出提醒卡片；关闭看板时会最小化到托盘继续提醒。</p>
+      <div class="dialog-actions spread">
+        <button id="reminderDisable" class="btn danger">关闭提醒</button>
+        <div>
+          <button class="btn ghost" data-close="reminderModal">取消</button>
+          <button id="reminderSave" class="btn primary">保存提醒</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工作日志 -->
+  <div id="logModal" class="overlay hidden">
+    <div class="dialog log-dialog">
+      <div class="settings-heading">
+        <div>
+          <h2>工作日志</h2>
+          <p class="muted">已完成事项归档，超过一天后从看板隐藏</p>
+        </div>
+        <button class="btn ghost icon-btn" data-close="logModal" title="关闭" aria-label="关闭工作日志">✕</button>
+      </div>
+      <div class="log-body">
+        <div id="logList" class="log-list"></div>
+      </div>
+      <div class="dialog-actions spread log-footer">
+        <span id="logCount" class="muted"></span>
+        <div>
+          <button id="logExport" class="btn">导出 TXT</button>
+          <button class="btn primary" data-close="logModal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置中心 -->
+  <div id="settingsModal" class="overlay hidden">
+    <div class="dialog settings-dialog">
+      <div class="settings-heading">
+        <div>
+          <h2>设置中心</h2>
+          <p class="muted">外观、提醒与数据备份</p>
+        </div>
+        <button class="btn ghost icon-btn" data-close="settingsModal" title="关闭" aria-label="关闭设置">✕</button>
+      </div>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <div class="section-title"><span>主题外观</span><small>选择一套整体视觉风格</small></div>
+          <div id="themeChoices" class="theme-grid">
+            <button class="theme-choice" data-theme-choice="apple">
+              <span class="theme-preview preview-apple"><span class="preview-tools"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg></span><span class="theme-sample"><span class="sample-row"><i class="sample-icon"></i><span class="sample-copy"><b>Corporate</b><small>专业企业风格</small></span></span><span class="sample-action">Get Started</span></span></span>
+              <b>默认风格</b><small>柔和、轻盈、熟悉</small>
+            </button>
+            <button class="theme-choice" data-theme-choice="organic">
+              <span class="theme-preview preview-organic"><span class="preview-tools"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg></span><span class="theme-sample"><span class="sample-row"><i class="sample-icon"></i><span class="sample-copy"><b>Organic</b><small>自然温暖的风格</small></span></span><span class="sample-action">Explore</span></span></span>
+              <b>自然有机</b><small>暖米、大地色、纸感</small>
+            </button>
+            <button class="theme-choice" data-theme-choice="glass">
+              <span class="theme-preview preview-glass"><span class="preview-tools"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg></span><span class="theme-sample"><span class="sample-row"><i class="sample-icon"></i><span class="sample-copy"><b>Soft UI</b><small>温和友好的设计</small></span></span><span class="sample-action">Button</span></span></span>
+              <b>玻璃拟态</b><small>深墨夜景、柔光玻璃</small>
+            </button>
+            <button class="theme-choice" data-theme-choice="flat">
+              <span class="theme-preview preview-flat"><span class="preview-tools"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg></span><span class="theme-sample"><span class="sample-row"><i class="sample-icon"></i><span class="sample-copy"><b>Flat Design</b><small>极简扁平风格</small></span></span><span class="sample-action">Action</span></span></span>
+              <b>极简扁平</b><small>黑白、硬边、零阴影</small>
+            </button>
+            <button class="theme-choice" data-theme-choice="editorial">
+              <span class="theme-preview preview-editorial"><span class="preview-tools"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path></svg></span><span class="theme-sample"><span class="sample-row"><i class="sample-icon"></i><span class="sample-copy"><b>Editorial</b><small>暖纸色与细线</small></span></span><span class="sample-action">Read</span></span></span>
+              <b>编辑杂志</b><small>暖纸色、衬线、细线</small>
+            </button>
+          </div>
+          <div class="settings-row">
+            <label for="appearanceSelect">明暗模式</label>
+            <select id="appearanceSelect">
+              <option value="system">跟随系统</option>
+              <option value="light">浅色</option>
+              <option value="dark">深色</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-title"><span>字体</span><small>界面、标题与正文可分别设置</small></div>
+          <div class="settings-row">
+            <label for="fontUiSelect">系统界面</label>
+            <select id="fontUiSelect"></select>
+          </div>
+          <div class="settings-row">
+            <label for="fontTitleSelect">卡片标题</label>
+            <select id="fontTitleSelect"></select>
+          </div>
+          <div class="settings-row">
+            <label for="fontBodySelect">卡片内容</label>
+            <select id="fontBodySelect"></select>
+          </div>
+          <div class="settings-row font-size-row">
+            <label for="fontSizeRange">字号 <output id="fontSizeValue">14 px</output></label>
+            <input type="range" id="fontSizeRange" min="12" max="18" step="1" />
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-title"><span>常规与提醒</span><small>Windows 桌面行为</small></div>
+          <label class="setting-toggle"><span><b>开机自动启动</b><small id="autoStartState">登录 Windows 后自动打开看板</small></span><input type="checkbox" id="autoStartToggle" /></label>
+          <label class="setting-toggle"><span><b>关闭时最小化到托盘</b><small>保留后台运行，到期时间仍可发出提醒</small></span><input type="checkbox" id="closeToTrayToggle" /></label>
+          <div class="settings-row">
+            <label for="defaultReminderTime">新提醒默认时间</label>
+            <input type="time" id="defaultReminderTime" />
+          </div>
+          <div class="settings-row">
+            <span>卡片提醒</span>
+            <button id="testNotificationBtn" class="btn">测试提醒效果</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-title"><span>AI 助手接入（MCP）</span><small>让 Claude、Cursor、Qoder 等 Agent 查看并添加工作事项</small></div>
+          <label class="setting-toggle"><span><b>启用 MCP 数据接口</b><small>关闭后，任何 Agent 客户端都无法读取或添加事项</small></span><input type="checkbox" id="mcpEnabledToggle" /></label>
+          <div class="mcp-perms">
+            <label class="setting-toggle"><span><b>事项内容</b><small>逐条工作内容（步骤）</small></span><input type="checkbox" id="mcpStepsToggle" /></label>
+            <label class="setting-toggle"><span><b>工作目录</b><small>本机与共享盘文件夹路径</small></span><input type="checkbox" id="mcpDirsToggle" /></label>
+            <label class="setting-toggle"><span><b>链接</b><small>事项上的网址与路径按钮</small></span><input type="checkbox" id="mcpLinksToggle" /></label>
+            <label class="setting-toggle"><span><b>完成记录</b><small>工作日志与完成时间</small></span><input type="checkbox" id="mcpLogToggle" /></label>
+            <label class="setting-toggle"><span><b>添加事项</b><small>允许 Agent 通过 MCP 向看板新增事项</small></span><input type="checkbox" id="mcpWriteToggle" /></label>
+          </div>
+          <div class="settings-row">
+            <span>连接 Agent（含 MCP 配置、使用规则与示例）</span>
+            <button id="copyMcpPromptBtn" class="btn">复制提示词</button>
+          </div>
+          <p class="settings-hint">提示词已包含本机 MCP 连接配置（无需另装 Node）、使用规则、常用示例与自检步骤，粘贴给 Agent 后由它引导完成接入。数据只经本机 stdio 管道传输，不联网。</p>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-title"><span>数据备份</span><small>XML 格式，包含事项、目录、链接、提醒与全部设置</small></div>
+          <div class="backup-actions">
+            <button id="exportBackupBtn" class="btn">导出 XML 备份</button>
+            <button id="restoreBackupBtn" class="btn">恢复备份</button>
+          </div>
+          <p id="dataFileHint" class="settings-hint"></p>
+          <p class="settings-hint">恢复前会自动保留当前数据的安全副本。可兼容读取旧版 JSON 备份；备份只包含配置，不复制工作目录中的实际文件。</p>
+        </section>
+      </div>
+
+      <div class="dialog-actions settings-footer">
+        <button id="quitAppBtn" class="btn danger ghost-btn">退出程序</button>
+        <button class="btn primary" data-close="settingsModal">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增 / 重命名分类 -->
+  <div id="categoryEditModal" class="overlay hidden">
+    <div class="dialog category-edit-dialog">
+      <h2 id="categoryEditTitle">新增分类</h2>
+      <div class="form-grid">
+        <label class="full">分类名称<input type="text" id="categoryEditName" maxlength="20" placeholder="例如：工会活动" /></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn ghost" data-close="categoryEditModal">取消</button>
+        <button id="categoryEditSave" class="btn primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除分类并迁移事项 -->
+  <div id="categoryDeleteModal" class="overlay hidden">
+    <div class="dialog">
+      <h2>删除分类</h2>
+      <p id="categoryDeleteInfo" class="muted"></p>
+      <label class="stack-label">将事项迁移到
+        <select id="categoryMoveTarget"></select>
+      </label>
+      <div class="dialog-actions">
+        <button class="btn ghost" data-close="categoryDeleteModal">取消</button>
+        <button id="categoryDeleteConfirm" class="btn danger">删除并迁移</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认 -->
+  <div id="confirmModal" class="overlay hidden">
+    <div class="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText" class="muted"></p>
+      <div class="dialog-actions">
+        <button id="confirmNo" class="btn ghost">取消</button>
+        <button id="confirmYes" class="btn primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
